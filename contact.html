@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact – ShababAwal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;overflow-x:hidden}
+:root{
+  --brown:#6b3a2a;--brown-light:#8b4f3a;--brown-dark:#4a2518;
+  --gold:#c9943a;--gold-light:#e8b96a;
+  --charcoal:#2c2c2c;--cream:#f5efe6;--cream-light:#faf6f0;
+  --white:#fff;--muted:#6b6b6b;
+  --shadow:0 8px 32px rgba(107,58,42,0.14);
+  --transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  --error:#e53e3e;--success:#38a169;
+}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.15}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--brown-light);border-radius:10px}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;color:var(--charcoal);margin-bottom:14px}
+.divider{display:flex;align-items:center;gap:14px;margin:10px 0 30px}
+.divider span{display:block;height:1px;width:55px;background:linear-gradient(to right,transparent,var(--gold))}
+.divider span:last-child{background:linear-gradient(to left,transparent,var(--gold))}
+.divider i{color:var(--gold);font-size:.9rem}
+.divider-center{justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:50px;font-size:.93rem;font-weight:600;cursor:pointer;border:none;transition:var(--transition);font-family:'Inter',sans-serif;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--brown),var(--brown-light));color:#fff;box-shadow:0 4px 20px rgba(107,58,42,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(107,58,42,.5)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#fff;box-shadow:0 4px 20px rgba(201,148,58,.4)}
+.btn-gold:hover{transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:999;padding:20px 0;transition:var(--transition);background:var(--charcoal)}
+#navbar.scrolled{padding:12px 0;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,.85);font-size:.9rem;font-weight:500;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links .btn{padding:10px 24px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5.5px;cursor:pointer;color:#fff;background:none;border:none;padding:4px}
+.hamburger .bar{display:block;width:24px;height:2px;background:currentColor;border-radius:4px;transition:var(--transition)}
+.hamburger.active .bar:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.active .bar:nth-child(2){opacity:0}
+.hamburger.active .bar:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#mobile-menu{display:none;position:fixed;inset:0;background:var(--charcoal);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+#mobile-menu.open{display:flex}
+#mobile-menu a{color:#fff;font-size:1.4rem;font-family:'Playfair Display',serif}
+#mobile-menu a:hover{color:var(--gold)}
+
+/* PAGE HERO */
+.page-hero{padding:160px 0 90px;background:linear-gradient(135deg,var(--charcoal) 0%,var(--brown-dark) 100%);position:relative;overflow:hidden;text-align:center}
+.page-hero::before{content:'';position:absolute;inset:0;background:url('place_your_contact_hero_bg_image_url_here') center/cover no-repeat;opacity:.13}
+.page-hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(201,148,58,.08) 1px,transparent 1px);background-size:32px 32px}
+.page-hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:14px;position:relative}
+.page-hero h1 em{font-style:normal;color:var(--gold)}
+.page-hero p{color:rgba(255,255,255,.7);font-size:1rem;max-width:500px;margin:0 auto;line-height:1.8;position:relative}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;font-size:.82rem;color:rgba(255,255,255,.5);position:relative}
+.breadcrumb a{color:var(--gold)}
+.breadcrumb i{font-size:.6rem}
+
+/* QUICK CONTACT CARDS */
+.quick-contact{padding:60px 0;background:var(--cream-light)}
+.qc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.qc-card{background:#fff;border-radius:18px;padding:28px 22px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(201,148,58,.1);transition:var(--transition)}
+.qc-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(107,58,42,.15)}
+.qc-icon{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--brown),var(--brown-light));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.25rem;color:#fff}
+.qc-card h4{font-size:.97rem;color:var(--charcoal);margin-bottom:8px}
+.qc-card p{font-size:.84rem;color:var(--muted);line-height:1.65}
+.qc-card a{color:var(--brown);font-weight:600;font-size:.88rem;display:inline-block;margin-top:6px;transition:color .3s}
+.qc-card a:hover{color:var(--gold)}
+
+/* MAIN CONTACT SECTION */
+.contact-main{padding:90px 0;background:#fff}
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+
+/* FORM */
+.form-wrap{background:#fff;border-radius:24px;padding:44px;box-shadow:var(--shadow);border:1px solid rgba(201,148,58,.1)}
+.form-wrap h2{font-size:1.7rem;color:var(--charcoal);margin-bottom:6px}
+.form-wrap p{font-size:.88rem;color:var(--muted);margin-bottom:28px;line-height:1.7}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:18px;position:relative}
+.form-group label{display:block;font-size:.83rem;font-weight:600;color:var(--charcoal);margin-bottom:7px;letter-spacing:.02em}
+.form-group label span{color:var(--error)}
+.form-group input,
+.form-group select,
+.form-group textarea{width:100%;padding:13px 16px;border:2px solid rgba(201,148,58,.2);border-radius:12px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--charcoal);background:#fff;transition:var(--transition);outline:none}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,148,58,.1)}
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error{border-color:var(--error);box-shadow:0 0 0 4px rgba(229,62,62,.08)}
+.form-group input.valid,
+.form-group select.valid,
+.form-group textarea.valid{border-color:var(--success)}
+.form-group textarea{resize:vertical;min-height:130px}
+.form-group select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field-msg{font-size:.75rem;margin-top:5px;display:none}
+.field-msg.show{display:block}
+.field-msg.err{color:var(--error)}
+.field-msg.ok{color:var(--success)}
+.form-check{display:flex;align-items:flex-start;gap:10px;margin-bottom:22px}
+.form-check input[type=checkbox]{width:17px;height:17px;accent-color:var(--brown);margin-top:2px;flex-shrink:0;cursor:pointer}
+.form-check label{font-size:.83rem;color:var(--muted);line-height:1.6;cursor:pointer}
+.form-check label a{color:var(--brown);font-weight:600}
+.submit-btn{width:100%;padding:16px;border-radius:50px;background:linear-gradient(135deg,var(--brown),var(--brown-light));color:#fff;font-size:1rem;font-weight:600;font-family:'Inter',sans-serif;border:none;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(107,58,42,.35)}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(107,58,42,.5)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.submit-btn .btn-spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SUCCESS MESSAGE */
+.success-msg{display:none;text-align:center;padding:40px 24px}
+.success-msg .success-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--success),#68d391);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;color:#fff;animation:popIn .5s cubic-bezier(0.175,0.885,0.32,1.275)}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-msg h3{font-size:1.5rem;color:var(--charcoal);margin-bottom:10px}
+.success-msg p{color:var(--muted);font-size:.93rem;line-height:1.75;margin-bottom:24px}
+
+/* INFO PANEL */
+.info-panel{display:flex;flex-direction:column;gap:24px}
+.info-card{background:var(--cream-light);border-radius:18px;padding:28px;border:1px solid rgba(201,148,58,.12);transition:var(--transition)}
+.info-card:hover{background:#fff;box-shadow:var(--shadow);transform:translateY(-3px)}
+.info-card-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.info-card-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--brown),var(--brown-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0}
+.info-card-head h3{font-size:1.05rem;color:var(--charcoal)}
+.info-rows{display:flex;flex-direction:column;gap:10px}
+.info-row{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:var(--muted);line-height:1.55}
+.info-row i{color:var(--gold);margin-top:2px;flex-shrink:0;width:14px}
+.info-row strong{color:var(--charcoal)}
+.info-row a{color:var(--brown);font-weight:500;transition:color .3s}
+.info-row a:hover{color:var(--gold)}
+
+/* HOURS TABLE */
+.hours-table{width:100%;border-collapse:collapse;margin-top:4px}
+.hours-table tr{border-bottom:1px solid rgba(201,148,58,.1)}
+.hours-table tr:last-child{border:none}
+.hours-table td{padding:7px 0;font-size:.84rem;color:var(--muted)}
+.hours-table td:first-child{font-weight:600;color:var(--charcoal);width:55%}
+.hours-table .open{color:var(--success);font-weight:600}
+.hours-table .closed{color:var(--error)}
+
+/* MAP SECTION */
+.map-section{padding:0 0 90px;background:#fff}
+.map-wrap{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(201,148,58,.1);position:relative}
+.map-placeholder{height:420px;background:linear-gradient(135deg,#e8d5c4 0%,#d4b89a 50%,#c4a88a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden}
+/* ACTUAL MAP — replace the placeholder div with an iframe like:
+   <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="420" style="border:0" allowfullscreen loading="lazy"></iframe>
+*/
+.map-placeholder::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(107,58,42,.06) 1px,transparent 1px);background-size:24px 24px}
+.map-pin-anim{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--brown),var(--brown-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;box-shadow:0 4px 24px rgba(107,58,42,.35);animation:mapPulse 2s ease-in-out infinite}
+@keyframes mapPulse{0%,100%{transform:translateY(0);box-shadow:0 4px 24px rgba(107,58,42,.35)}50%{transform:translateY(-8px);box-shadow:0 16px 40px rgba(107,58,42,.4)}}
+.map-placeholder h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown-dark)}
+.map-placeholder p{font-size:.88rem;color:var(--muted);text-align:center;max-width:320px;line-height:1.65}
+.map-placeholder .btn{position:relative;z-index:2}
+.map-tabs{display:flex;gap:10px;margin-bottom:16px}
+.map-tab{padding:9px 22px;border-radius:50px;font-size:.85rem;font-weight:600;cursor:pointer;border:2px solid rgba(107,58,42,.2);background:transparent;color:var(--muted);transition:var(--transition);font-family:'Inter',sans-serif}
+.map-tab.active{background:linear-gradient(135deg,var(--brown),var(--brown-light));color:#fff;border-color:transparent}
+
+/* SOCIAL STRIP */
+.social-strip{padding:60px 0;background:var(--cream-light)}
+.social-strip-inner{text-align:center}
+.social-strip h2{font-size:1.7rem;color:var(--charcoal);margin-bottom:10px}
+.social-strip p{color:var(--muted);font-size:.93rem;margin-bottom:32px}
+.social-big{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.soc-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:50px;font-size:.9rem;font-weight:600;color:#fff;transition:var(--transition)}
+.soc-btn:hover{transform:translateY(-4px);filter:brightness(1.1)}
+.soc-btn i{font-size:1.1rem}
+.soc-ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}
+.soc-snap{background:#f7ca00;color:#1a1a1a}
+.soc-tiktok{background:#1a1a1a}
+.soc-wa{background:#25d366}
+.soc-x{background:#000}
+
+/* FAQ */
+.faq{padding:80px 0;background:#fff}
+.faq-grid{max-width:760px;margin:50px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq-item{border-radius:14px;border:1px solid rgba(201,148,58,.15);overflow:hidden;transition:var(--transition)}
+.faq-item:hover{border-color:rgba(201,148,58,.35)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;background:#fff;transition:var(--transition)}
+.faq-q:hover{background:var(--cream-light)}
+.faq-q h4{font-size:.95rem;color:var(--charcoal);font-family:'Inter',sans-serif;font-weight:600;padding-right:16px}
+.faq-icon{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--brown),var(--brown-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.75rem;flex-shrink:0;transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{padding:0 22px 18px;font-size:.87rem;color:var(--muted);line-height:1.75}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(255,255,255,.75);padding:70px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.4fr;gap:48px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .logo{display:inline-block;margin-bottom:14px;font-size:1.5rem}
+.footer-brand p{font-size:.88rem;line-height:1.8;max-width:280px;color:rgba(255,255,255,.55);margin-bottom:22px}
+.social-links{display:flex;gap:10px}
+.social-links a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:.9rem;transition:var(--transition)}
+.social-links a:hover{background:var(--gold);color:#fff;transform:translateY(-3px)}
+footer h4{font-family:'Playfair Display',serif;color:#fff;font-size:1rem;margin-bottom:20px}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:.87rem;color:rgba(255,255,255,.55);transition:color .3s;display:inline-flex;align-items:center;gap:6px}
+.footer-links a:hover{color:var(--gold)}
+.footer-contact li{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;margin-bottom:12px;color:rgba(255,255,255,.6)}
+.footer-contact i{color:var(--gold);margin-top:3px;flex-shrink:0}
+.footer-bottom{padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-bottom p,.footer-bottom span{font-size:.82rem;color:rgba(255,255,255,.35)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.qc-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:40px}.footer-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media(max-width:768px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .qc-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .form-wrap{padding:28px 20px}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .social-big{gap:10px}
+  .soc-btn{padding:11px 18px;font-size:.82rem}
+}
+@media(max-width:480px){.qc-grid{grid-template-columns:1fr}.map-tabs{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Shabab<span>Awal</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="menu.html" class="nav-link">Menu</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      <li><a href="menu.html" class="btn btn-gold">Order Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="menu.html" class="btn btn-gold">Order Now</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Contact</span></div>
+    <span class="tag">Get In Touch</span>
+    <h1>We'd Love to <em>Hear From You</em></h1>
+    <p>Visit us, call us, or send a message. Our team is always happy to help with reservations, orders, and catering enquiries.</p>
+  </div>
+</section>
+
+<!-- QUICK CONTACT CARDS -->
+<section class="quick-contact">
+  <div class="container">
+    <div class="qc-grid">
+      <div class="qc-card reveal d1">
+        <div class="qc-icon"><i class="fas fa-phone"></i></div>
+        <h4>Call Us</h4>
+        <p>Speak directly with our team for orders and enquiries.</p>
+        <a href="tel:+966551234567">+966 55 123 4567</a>
+      </div>
+      <div class="qc-card reveal d2">
+        <div class="qc-icon"><i class="fas fa-envelope"></i></div>
+        <h4>Email Us</h4>
+        <p>For catering requests, business enquiries, and feedback.</p>
+        <a href="mailto:info@shababawal.com">info@shababawal.com</a>
+      </div>
+      <div class="qc-card reveal d3">
+        <div class="qc-icon"><i class="fab fa-whatsapp"></i></div>
+        <h4>WhatsApp</h4>
+        <p>Message us on WhatsApp for quick responses any time.</p>
+        <a href="https://wa.me/966551234567" target="_blank">Chat on WhatsApp</a>
+      </div>
+      <div class="qc-card reveal d4">
+        <div class="qc-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h4>Visit Us</h4>
+        <p>Two branches in Khobar & Dammam, Eastern Province.</p>
+        <a href="#map-section">View on Map</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTACT -->
+<section class="contact-main">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <div class="form-wrap reveal">
+        <div id="form-content">
+          <h2>Send Us a Message</h2>
+          <p>Fill in the form below and we'll get back to you within 24 hours. Fields marked <span style="color:var(--error)">*</span> are required.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name <span>*</span></label>
+                <input type="text" id="fname" placeholder="e.g. Mohammed Al-Qahtani" />
+                <div class="field-msg" id="fname-msg"></div>
+              </div>
+              <div class="form-group">
+                <label>Phone Number <span>*</span></label>
+                <input type="tel" id="fphone" placeholder="+966 5X XXX XXXX" />
+                <div class="field-msg" id="fphone-msg"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address <span>*</span></label>
+              <input type="email" id="femail" placeholder="your@email.com" />
+              <div class="field-msg" id="femail-msg"></div>
+            </div>
+            <div class="form-group">
+              <label>Subject <span>*</span></label>
+              <select id="fsubject">
+                <option value="">— Select a subject —</option>
+                <option>General Enquiry</option>
+                <option>Catering & Group Orders</option>
+                <option>Reservation Request</option>
+                <option>Feedback & Complaints</option>
+                <option>Business Partnership</option>
+                <option>Other</option>
+              </select>
+              <div class="field-msg" id="fsubject-msg"></div>
+            </div>
+            <div class="form-group">
+              <label>Branch</label>
+              <select id="fbranch">
+                <option value="">— Select a branch (optional) —</option>
+                <option>Al Khobar Branch</option>
+                <option>Dammam Branch</option>
+                <option>Both Branches</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message <span>*</span></label>
+              <textarea id="fmessage" placeholder="Tell us how we can help you..."></textarea>
+              <div class="field-msg" id="fmessage-msg"></div>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="fterms" />
+              <label for="fterms">I agree that ShababAwal may contact me regarding my enquiry. I have read the <a href="#">privacy policy</a>.</label>
+            </div>
+            <div class="field-msg" id="fterms-msg" style="margin-bottom:14px"></div>
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span id="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
+              <div class="btn-spinner" id="btn-spinner"></div>
+            </button>
+          </form>
+        </div>
+        <!-- SUCCESS STATE -->
+        <div class="success-msg" id="success-msg">
+          <div class="success-icon"><i class="fas fa-check"></i></div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out to ShababAwal. Our team will get back to you within 24 hours. We look forward to hearing from you!</p>
+          <button class="btn btn-primary" onclick="resetForm()"><i class="fas fa-redo"></i> Send Another Message</button>
+        </div>
+      </div>
+
+      <!-- INFO PANEL -->
+      <div class="info-panel">
+
+        <div class="info-card reveal d1">
+          <div class="info-card-head">
+            <div class="info-card-icon"><i class="fas fa-store"></i></div>
+            <h3>Al Khobar Branch</h3>
+          </div>
+          <div class="info-rows">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span>King Fahd Road, Al Khobar, Eastern Province, Saudi Arabia</span></div>
+            <div class="info-row"><i class="fas fa-phone"></i><a href="tel:+966551234567">+966 55 123 4567</a></div>
+            <div class="info-row"><i class="fas fa-envelope"></i><a href="mailto:info@shababawal.com">info@shababawal.com</a></div>
+            <div class="info-row"><i class="fas fa-car"></i><span>Free parking available on-site</span></div>
+          </div>
+        </div>
+
+        <div class="info-card reveal d2">
+          <div class="info-card-head">
+            <div class="info-card-icon"><i class="fas fa-store"></i></div>
+            <h3>Dammam Branch</h3>
+          </div>
+          <div class="info-rows">
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span>Prince Mohammed Bin Fahd Road, Dammam, Eastern Province, Saudi Arabia</span></div>
+            <div class="info-row"><i class="fas fa-phone"></i><a href="tel:+966551234567">+966 55 123 4567</a></div>
+            <div class="info-row"><i class="fas fa-envelope"></i><a href="mailto:info@shababawal.com">info@shababawal.com</a></div>
+            <div class="info-row"><i class="fas fa-car"></i><span>Free parking available on-site</span></div>
+          </div>
+        </div>
+
+        <div class="info-card reveal d3">
+          <div class="info-card-head">
+            <div class="info-card-icon"><i class="fas fa-clock"></i></div>
+            <h3>Opening Hours</h3>
+          </div>
+          <table class="hours-table">
+            <tr><td>Saturday – Wednesday</td><td class="open">11:00 AM – 12:00 AM</td></tr>
+            <tr><td>Thursday</td><td class="open">11:00 AM – 1:00 AM</td></tr>
+            <tr><td>Friday</td><td class="open">1:00 PM – 1:00 AM</td></tr>
+          </table>
+        </div>
+
+        <div class="info-card reveal d4">
+          <div class="info-card-head">
+            <div class="info-card-icon"><i class="fas fa-file-alt"></i></div>
+            <h3>Business Information</h3>
+          </div>
+          <div class="info-rows">
+            <div class="info-row"><i class="fas fa-file-alt"></i><span><strong>CR No:</strong> 1234567890</span></div>
+            <div class="info-row"><i class="fas fa-receipt"></i><span><strong>VAT No:</strong> 300123456700003</span></div>
+            <div class="info-row"><i class="fas fa-map-marker-alt"></i><span><strong>Registered:</strong> Eastern Province, Saudi Arabia</span></div>
+            <div class="info-row"><i class="fas fa-certificate"></i><span><strong>Halal Certified</strong> — All branches</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" id="map-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:24px">
+      <span class="tag reveal">Find Us</span>
+      <h2 class="title reveal d1" style="text-align:center">Our Locations</h2>
+    </div>
+    <div class="map-tabs reveal d2">
+      <button class="map-tab active" onclick="switchTab(this,'khobar')"><i class="fas fa-map-marker-alt"></i> Al Khobar</button>
+      <button class="map-tab" onclick="switchTab(this,'dammam')"><i class="fas fa-map-marker-alt"></i> Dammam</button>
+    </div>
+    <div class="map-wrap reveal d3">
+      <!-- 
+        REPLACE THIS PLACEHOLDER WITH YOUR ACTUAL GOOGLE MAPS IFRAME:
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=YOUR_EMBED_URL_HERE" 
+          width="100%" height="420" style="border:0;display:block" 
+          allowfullscreen loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      -->
+      <div class="map-placeholder" id="map-display">
+        <div class="map-pin-anim"><i class="fas fa-map-marker-alt"></i></div>
+        <h3 id="map-branch-name">Al Khobar Branch</h3>
+        <p id="map-branch-addr">King Fahd Road, Al Khobar, Eastern Province, Saudi Arabia</p>
+        <a href="https://maps.google.com" target="_blank" class="btn btn-primary"><i class="fas fa-directions"></i> Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL STRIP -->
+<section class="social-strip">
+  <div class="container">
+    <div class="social-strip-inner">
+      <span class="tag reveal">Follow Us</span>
+      <h2 class="reveal d1">Stay Connected with ShababAwal</h2>
+      <p class="reveal d2">Follow us for daily specials, behind-the-scenes grilling, and family offers.</p>
+      <div class="social-big reveal d3">
+        <a href="#" class="soc-btn soc-ig"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#" class="soc-btn soc-snap"><i class="fab fa-snapchat"></i> Snapchat</a>
+        <a href="#" class="soc-btn soc-tiktok"><i class="fab fa-tiktok"></i> TikTok</a>
+        <a href="https://wa.me/966551234567" class="soc-btn soc-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="#" class="soc-btn soc-x"><i class="fab fa-x-twitter"></i> X (Twitter)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div style="text-align:center">
+      <span class="tag reveal">FAQ</span>
+      <h2 class="title reveal d1" style="text-align:center">Frequently Asked Questions</h2>
+      <div class="divider divider-center reveal d2"><span></span><i class="fas fa-star"></i><span></span></div>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal d1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h4>Do you offer catering for large family events?</h4>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a"><p>Yes! We offer full catering packages for weddings, corporate events, and large family gatherings. Please call us or fill out the contact form to discuss your requirements and get a custom quote.</p></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h4>Can I pre-order a whole grilled lamb?</h4>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a"><p>Absolutely. Our whole Shawaya lamb requires a minimum of 24 hours pre-order notice. Please call +966 55 123 4567 or send us a WhatsApp message to arrange your order in advance.</p></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h4>Are all your ingredients halal certified?</h4>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a"><p>Yes. All ingredients used across both ShababAwal branches are 100% halal certified and ethically sourced from approved local suppliers in the Eastern Province.</p></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h4>Do you offer home delivery?</h4>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a"><p>Yes, we deliver through major platforms in the Eastern Province. You can also call us directly for large family orders. Delivery availability may vary by area and time.</p></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h4>Do you have family seating sections?</h4>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a"><p>Both our Khobar and Dammam branches have dedicated family sections with comfortable seating designed for groups and family gatherings. No reservation is needed for regular dining.</p></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h4>What payment methods do you accept?</h4>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a"><p>We accept cash, Mada, Visa, Mastercard, and Apple Pay at both branches. All transactions include VAT as required by ZATCA.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Shabab<span>Awal</span></a>
+        <p>Authentic Saudi flavours in the heart of the Eastern Province. Serving families in Khobar & Dammam since 2014.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-snapchat"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Menu</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i>About Us</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Menu</h4>
+        <ul class="footer-links">
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Al Faham Chicken</a></li>
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Bukhari Rice</a></li>
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Shawaya Grills</a></li>
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Arabic Sides</a></li>
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Drinks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fas fa-phone"></i>+966 55 123 4567</li>
+          <li><i class="fas fa-envelope"></i>info@shababawal.com</li>
+          <li><i class="fas fa-map-marker-alt"></i>Al Khobar, Eastern Province</li>
+          <li><i class="fas fa-map-marker-alt"></i>Dammam, Eastern Province</li>
+          <li><i class="fas fa-file-alt"></i>CR: 1234567890</li>
+          <li><i class="fas fa-receipt"></i>VAT: 300123456700003</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ShababAwal. All rights reserved.</p>
+      <span>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Saudi Arabia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAVBAR
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); mobileMenu.classList.toggle('open'); });
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('active'); mobileMenu.classList.remove('open'); }));
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// MAP TABS
+const mapData = {
+  khobar: { name:'Al Khobar Branch', addr:'King Fahd Road, Al Khobar, Eastern Province, Saudi Arabia' },
+  dammam: { name:'Dammam Branch', addr:'Prince Mohammed Bin Fahd Road, Dammam, Eastern Province, Saudi Arabia' }
+};
+function switchTab(btn, branch) {
+  document.querySelectorAll('.map-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('map-branch-name').textContent = mapData[branch].name;
+  document.getElementById('map-branch-addr').textContent = mapData[branch].addr;
+}
+
+// FAQ ACCORDION
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// FORM VALIDATION
+function validate(id, msgId, rule, errMsg, okMsg) {
+  const el = document.getElementById(id);
+  const msg = document.getElementById(msgId);
+  const val = el.value.trim();
+  if(!rule(val)) {
+    el.classList.add('error'); el.classList.remove('valid');
+    msg.textContent = errMsg; msg.className = 'field-msg show err';
+    return false;
+  }
+  el.classList.remove('error'); el.classList.add('valid');
+  msg.textContent = okMsg; msg.className = 'field-msg show ok';
+  return true;
+}
+
+function resetForm() {
+  document.getElementById('success-msg').style.display = 'none';
+  document.getElementById('form-content').style.display = 'block';
+  document.getElementById('contactForm').reset();
+  document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(el => { el.classList.remove('valid','error'); });
+  document.querySelectorAll('.field-msg').forEach(m => { m.className = 'field-msg'; m.textContent = ''; });
+}
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let ok = true;
+  ok = validate('fname','fname-msg', v => v.length >= 3, 'Please enter your full name.', '✓ Looks good') && ok;
+  ok = validate('fphone','fphone-msg', v => /^[\d\s\+\-]{8,}$/.test(v), 'Please enter a valid phone number.', '✓ Valid number') && ok;
+  ok = validate('femail','femail-msg', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Please enter a valid email address.', '✓ Valid email') && ok;
+  ok = validate('fsubject','fsubject-msg', v => v !== '', 'Please select a subject.', '✓ Subject selected') && ok;
+  ok = validate('fmessage','fmessage-msg', v => v.length >= 20, 'Message must be at least 20 characters.', '✓ Message looks good') && ok;
+  const terms = document.getElementById('fterms');
+  const termsMsg = document.getElementById('fterms-msg');
+  if(!terms.checked) {
+    termsMsg.textContent = 'Please accept the privacy policy to continue.';
+    termsMsg.className = 'field-msg show err'; ok = false;
+  } else { termsMsg.className = 'field-msg'; }
+  if(!ok) return;
+
+  // Simulate submission
+  const btn = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btn-text');
+  const spinner = document.getElementById('btn-spinner');
+  btn.disabled = true; btnText.style.display = 'none'; spinner.style.display = 'block';
+  setTimeout(() => {
+    document.getElementById('form-content').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    btn.disabled = false; btnText.style.display = 'flex'; spinner.style.display = 'none';
+  }, 1800);
+});
+
+// LIVE VALIDATION ON BLUR
+['fname','fphone','femail'].forEach(id => {
+  document.getElementById(id).addEventListener('blur', () => {
+    document.getElementById(id).dispatchEvent(new Event('validate'));
+  });
+});
+</script>
+</body>
+</html>

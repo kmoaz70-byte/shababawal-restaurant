@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Menu – ShababAwal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;overflow-x:hidden}
+:root{
+  --brown:#6b3a2a;--brown-light:#8b4f3a;--brown-dark:#4a2518;
+  --gold:#c9943a;--gold-light:#e8b96a;
+  --charcoal:#2c2c2c;--cream:#f5efe6;--cream-light:#faf6f0;
+  --white:#fff;--muted:#6b6b6b;
+  --shadow:0 8px 32px rgba(107,58,42,0.14);
+  --transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.15}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--brown-light);border-radius:10px}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;color:var(--charcoal);margin-bottom:14px}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 36px}
+.divider span{display:block;height:1px;width:55px;background:linear-gradient(to right,transparent,var(--gold))}
+.divider span:last-child{background:linear-gradient(to left,transparent,var(--gold))}
+.divider i{color:var(--gold);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:50px;font-size:.93rem;font-weight:600;cursor:pointer;border:none;transition:var(--transition);font-family:'Inter',sans-serif;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--brown),var(--brown-light));color:#fff;box-shadow:0 4px 20px rgba(107,58,42,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(107,58,42,.5)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#fff;box-shadow:0 4px 20px rgba(201,148,58,.4)}
+.btn-gold:hover{transform:translateY(-3px)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ===== NAVBAR ===== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:999;padding:20px 0;transition:var(--transition);background:var(--charcoal)}
+#navbar.scrolled{padding:12px 0;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:rgba(255,255,255,.85);font-size:.9rem;font-weight:500;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links .btn{padding:10px 24px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5.5px;cursor:pointer;color:#fff;background:none;border:none;padding:4px}
+.hamburger .bar{display:block;width:24px;height:2px;background:currentColor;border-radius:4px;transition:var(--transition)}
+.hamburger.active .bar:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.active .bar:nth-child(2){opacity:0}
+.hamburger.active .bar:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+#mobile-menu{display:none;position:fixed;inset:0;background:var(--charcoal);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:32px}
+#mobile-menu.open{display:flex}
+#mobile-menu a{color:#fff;font-size:1.4rem;font-family:'Playfair Display',serif}
+#mobile-menu a:hover{color:var(--gold)}
+
+/* ===== HERO BANNER ===== */
+.page-hero{padding:160px 0 80px;background:linear-gradient(135deg,var(--charcoal) 0%,var(--brown-dark) 100%);position:relative;overflow:hidden;text-align:center}
+.page-hero::before{content:'';position:absolute;inset:0;background:url('place_your_menu_hero_background_image_url_here') center/cover no-repeat;opacity:.18}
+.page-hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(201,148,58,.08) 1px,transparent 1px);background-size:32px 32px}
+.page-hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:14px;position:relative}
+.page-hero h1 em{font-style:normal;color:var(--gold)}
+.page-hero p{color:rgba(255,255,255,.7);font-size:1rem;max-width:500px;margin:0 auto;line-height:1.8;position:relative}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;font-size:.82rem;color:rgba(255,255,255,.5)}
+.breadcrumb a{color:var(--gold)}
+.breadcrumb i{font-size:.6rem}
+
+/* ===== FILTER TABS ===== */
+.menu-filters{padding:40px 0 0;position:sticky;top:62px;z-index:90;background:#fff;border-bottom:1px solid rgba(201,148,58,.15)}
+.filter-inner{display:flex;align-items:center;gap:10px;overflow-x:auto;padding-bottom:0;-ms-overflow-style:none;scrollbar-width:none}
+.filter-inner::-webkit-scrollbar{display:none}
+.filter-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:50px;font-size:.85rem;font-weight:600;cursor:pointer;border:2px solid rgba(107,58,42,.15);background:transparent;color:var(--muted);white-space:nowrap;transition:var(--transition);font-family:'Inter',sans-serif}
+.filter-btn:hover{border-color:var(--brown);color:var(--brown)}
+.filter-btn.active{background:linear-gradient(135deg,var(--brown),var(--brown-light));color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(107,58,42,.3)}
+.filter-tabs-bar{height:3px;background:linear-gradient(to right,var(--brown),var(--gold));border-radius:0;margin-top:0;width:0;transition:width .4s ease}
+
+/* ===== MENU SECTIONS ===== */
+.menu-body{padding:60px 0 90px}
+.menu-section{margin-bottom:70px}
+.menu-section-header{display:flex;align-items:center;gap:20px;margin-bottom:36px}
+.section-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--brown),var(--brown-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;flex-shrink:0}
+.menu-section-header h2{font-size:1.7rem;color:var(--charcoal)}
+.menu-section-header p{font-size:.88rem;color:var(--muted);margin-top:3px}
+.section-line{flex:1;height:1px;background:linear-gradient(to right,rgba(201,148,58,.4),transparent)}
+
+/* ===== MENU GRID ===== */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* ===== MENU CARD ===== */
+.menu-card{border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(201,148,58,.1);transition:transform .35s ease,box-shadow .35s ease;cursor:pointer}
+.menu-card:hover{transform:translateY(-7px);box-shadow:0 20px 55px rgba(107,58,42,.18)}
+.menu-card-img{height:190px;position:relative;overflow:hidden;background:#f0e8df}
+.menu-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.menu-card:hover .menu-card-img img{transform:scale(1.07)}
+.img-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#e8d5c4,#d4b89a);display:flex;align-items:center;justify-content:center;color:var(--brown-light);font-size:2.5rem}
+.card-badge{position:absolute;top:12px;left:12px;font-size:.65rem;font-weight:700;letter-spacing:.08em;padding:4px 11px;border-radius:50px;text-transform:uppercase;color:#fff}
+.badge-hot{background:linear-gradient(135deg,#e53e3e,#fc8181)}
+.badge-popular{background:linear-gradient(135deg,var(--gold),var(--gold-light))}
+.badge-new{background:linear-gradient(135deg,#38a169,#68d391)}
+.badge-special{background:linear-gradient(135deg,var(--charcoal),#555)}
+.menu-card-body{padding:18px 18px 16px}
+.menu-card-body h3{font-size:1.08rem;font-weight:700;color:var(--charcoal);margin-bottom:5px}
+.menu-card-body p{font-size:.83rem;color:var(--muted);line-height:1.65;margin-bottom:14px}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--brown)}
+.price small{font-size:.72rem;font-weight:400;color:var(--muted);font-family:'Inter',sans-serif}
+.add-btn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brown),var(--brown-light));color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:var(--transition);flex-shrink:0}
+.add-btn:hover{transform:scale(1.18);box-shadow:0 4px 16px rgba(107,58,42,.4)}
+
+/* ===== DRINKS — horizontal list style ===== */
+.drinks-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.drink-item{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;background:var(--cream-light);border:1px solid rgba(201,148,58,.12);transition:var(--transition)}
+.drink-item:hover{background:var(--cream);transform:translateX(4px);box-shadow:var(--shadow)}
+.drink-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0}
+.drink-info h4{font-size:.95rem;font-weight:600;color:var(--charcoal);margin-bottom:2px}
+.drink-info p{font-size:.78rem;color:var(--muted)}
+.drink-price{margin-left:auto;font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--brown);white-space:nowrap}
+
+/* ===== SIDES — 4 col ===== */
+.sides-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.side-card{text-align:center;padding:24px 16px;border-radius:16px;background:var(--cream-light);border:1px solid rgba(201,148,58,.1);transition:var(--transition)}
+.side-card:hover{background:#fff;transform:translateY(-5px);box-shadow:var(--shadow)}
+.side-card-img{width:70px;height:70px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:linear-gradient(135deg,#e8d5c4,#d4b89a);display:flex;align-items:center;justify-content:center;color:var(--brown-light);font-size:1.6rem}
+.side-card-img img{width:100%;height:100%;object-fit:cover}
+.side-card h4{font-size:.93rem;font-weight:600;color:var(--charcoal);margin-bottom:4px}
+.side-card p{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.side-price{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown)}
+
+/* ===== CTA STRIP ===== */
+.menu-cta{background:linear-gradient(135deg,var(--charcoal),var(--brown-dark));padding:60px 0;text-align:center;margin-top:20px}
+.menu-cta h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
+.menu-cta p{color:rgba(255,255,255,.65);margin-bottom:28px;font-size:.97rem}
+.menu-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ===== FOOTER ===== */
+footer{background:var(--charcoal);color:rgba(255,255,255,.75);padding:70px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.4fr;gap:48px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .logo{display:inline-block;margin-bottom:14px;font-size:1.5rem}
+.footer-brand p{font-size:.88rem;line-height:1.8;max-width:280px;color:rgba(255,255,255,.55);margin-bottom:22px}
+.social-links{display:flex;gap:10px}
+.social-links a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:.9rem;transition:var(--transition)}
+.social-links a:hover{background:var(--gold);color:#fff;transform:translateY(-3px)}
+footer h4{font-family:'Playfair Display',serif;color:#fff;font-size:1rem;margin-bottom:20px}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:.87rem;color:rgba(255,255,255,.55);transition:color .3s;display:inline-flex;align-items:center;gap:6px}
+.footer-links a:hover{color:var(--gold)}
+.footer-contact li{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;margin-bottom:12px;color:rgba(255,255,255,.6)}
+.footer-contact i{color:var(--gold);margin-top:3px;flex-shrink:0}
+.footer-bottom{padding:22px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-bottom p,.footer-bottom span{font-size:.82rem;color:rgba(255,255,255,.35)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){.menu-grid{grid-template-columns:repeat(2,1fr)}.sides-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.menu-grid{grid-template-columns:1fr}.drinks-grid{grid-template-columns:1fr}.sides-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}.menu-section-header{flex-wrap:wrap}.section-line{display:none}}
+@media(max-width:480px){.sides-grid{grid-template-columns:1fr}.filter-btn{padding:8px 16px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Shabab<span>Awal</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="menu.html" class="nav-link active">Menu</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="contact.html" class="btn btn-gold">Order Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+  </div>
+</nav>
+<div id="mobile-menu">
+  <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-gold">Order Now</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Menu</span></div>
+    <span class="tag">Explore Our Menu</span>
+    <h1>Authentic Saudi <em>Cuisine</em></h1>
+    <p>Every dish is prepared fresh daily using traditional recipes and real charcoal grilling.</p>
+  </div>
+</section>
+
+<!-- FILTER TABS -->
+<div class="menu-filters" id="menuFilters">
+  <div class="container">
+    <div class="filter-inner">
+      <button class="filter-btn active" data-section="all"><i class="fas fa-th"></i> All Items</button>
+      <button class="filter-btn" data-section="chicken"><i class="fas fa-drumstick-bite"></i> Chicken</button>
+      <button class="filter-btn" data-section="rice"><i class="fas fa-bowl-rice"></i> Rice Meals</button>
+      <button class="filter-btn" data-section="grills"><i class="fas fa-fire"></i> Grills</button>
+      <button class="filter-btn" data-section="sides"><i class="fas fa-pepper-hot"></i> Sides & Sauces</button>
+      <button class="filter-btn" data-section="drinks"><i class="fas fa-glass-water"></i> Drinks</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU BODY -->
+<div class="menu-body">
+  <div class="container">
+
+    <!-- CHICKEN -->
+    <div class="menu-section reveal" id="sec-chicken">
+      <div class="menu-section-header">
+        <div class="section-icon"><i class="fas fa-drumstick-bite"></i></div>
+        <div><h2>Chicken Dishes</h2><p>Charcoal grilled to perfection with our signature Saudi spice blend</p></div>
+        <div class="section-line"></div>
+      </div>
+      <div class="menu-grid">
+
+        <div class="menu-card reveal d1">
+          <div class="menu-card-img">
+            <!-- REPLACE src WITH YOUR IMAGE -->
+            <img src="place_your_alfaham_whole_image_url_here" alt="Al Faham Whole" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-drumstick-bite"></i></div>
+            <span class="card-badge badge-hot">🔥 Best Seller</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Al Faham Whole Chicken</h3>
+            <p>Whole chicken marinated 24hrs in our spice blend, grilled over real charcoal. Served with garlic sauce & bread.</p>
+            <div class="card-footer"><div class="price">35 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d2">
+          <div class="menu-card-img">
+            <img src="place_your_alfaham_half_image_url_here" alt="Al Faham Half" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-drumstick-bite"></i></div>
+            <span class="card-badge badge-popular">⭐ Popular</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Al Faham Half Chicken</h3>
+            <p>Half portion of our signature charcoal Al Faham chicken. Perfect for one. Includes garlic sauce & pita.</p>
+            <div class="card-footer"><div class="price">20 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d3">
+          <div class="menu-card-img">
+            <img src="place_your_grilled_chicken_wings_image_url_here" alt="Grilled Wings" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire"></i></div>
+            <span class="card-badge badge-new">🆕 New</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Grilled Chicken Wings</h3>
+            <p>Juicy wings seasoned with Arabic spices and grilled over charcoal. Served with dipping sauce.</p>
+            <div class="card-footer"><div class="price">22 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d1">
+          <div class="menu-card-img">
+            <img src="place_your_chicken_kabsa_image_url_here" alt="Chicken Kabsa" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-bowl-rice"></i></div>
+          </div>
+          <div class="menu-card-body">
+            <h3>Chicken Kabsa</h3>
+            <p>Classic Saudi Kabsa rice topped with a whole slow-cooked chicken, raisins, and crispy onions.</p>
+            <div class="card-footer"><div class="price">38 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d2">
+          <div class="menu-card-img">
+            <img src="place_your_chicken_mandi_image_url_here" alt="Chicken Mandi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire-flame-curved"></i></div>
+            <span class="card-badge badge-special">⚡ Special</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Chicken Mandi</h3>
+            <p>Slow-smoked chicken over fragrant long-grain rice with traditional Hadrami spices and sauce.</p>
+            <div class="card-footer"><div class="price">40 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d3">
+          <div class="menu-card-img">
+            <img src="place_your_chicken_skewer_image_url_here" alt="Chicken Skewers" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-drumstick-bite"></i></div>
+          </div>
+          <div class="menu-card-body">
+            <h3>Chicken Skewers (3 pcs)</h3>
+            <p>Tender chicken chunks on skewers, marinated in lemon, garlic, and cumin, charcoal grilled.</p>
+            <div class="card-footer"><div class="price">18 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RICE MEALS -->
+    <div class="menu-section reveal" id="sec-rice">
+      <div class="menu-section-header">
+        <div class="section-icon"><i class="fas fa-bowl-rice"></i></div>
+        <div><h2>Rice Meals</h2><p>Traditional Saudi rice dishes slow-cooked with aromatic spices</p></div>
+        <div class="section-line"></div>
+      </div>
+      <div class="menu-grid">
+
+        <div class="menu-card reveal d1">
+          <div class="menu-card-img">
+            <img src="place_your_bukhari_lamb_image_url_here" alt="Bukhari Rice Lamb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-bowl-rice"></i></div>
+            <span class="card-badge badge-hot">🔥 Best Seller</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Bukhari Rice – Lamb</h3>
+            <p>Fragrant long-grain rice cooked in spiced broth, topped with slow-braised tender lamb. A Saudi classic.</p>
+            <div class="card-footer"><div class="price">45 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d2">
+          <div class="menu-card-img">
+            <img src="place_your_bukhari_chicken_image_url_here" alt="Bukhari Rice Chicken" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-bowl-rice"></i></div>
+            <span class="card-badge badge-popular">⭐ Popular</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Bukhari Rice – Chicken</h3>
+            <p>The beloved Bukhari rice with a whole grilled chicken on top, served with tomato sauce and salad.</p>
+            <div class="card-footer"><div class="price">38 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d3">
+          <div class="menu-card-img">
+            <img src="place_your_mandi_lamb_image_url_here" alt="Lamb Mandi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire-flame-curved"></i></div>
+            <span class="card-badge badge-special">⚡ Special</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Lamb Mandi</h3>
+            <p>Whole leg of lamb slow-smoked in a traditional tanoor oven over fragrant Mandi rice. For the whole family.</p>
+            <div class="card-footer"><div class="price">120 <small>SAR / tray</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d1">
+          <div class="menu-card-img">
+            <img src="place_your_kabsa_lamb_image_url_here" alt="Lamb Kabsa" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-bowl-rice"></i></div>
+          </div>
+          <div class="menu-card-body">
+            <h3>Lamb Kabsa</h3>
+            <p>Rich spiced Kabsa rice with slow-cooked lamb shank, raisins, crispy fried onions, and nuts.</p>
+            <div class="card-footer"><div class="price">52 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d2">
+          <div class="menu-card-img">
+            <img src="place_your_rice_only_image_url_here" alt="Plain Bukhari Rice" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-bowl-rice"></i></div>
+          </div>
+          <div class="menu-card-body">
+            <h3>Plain Bukhari Rice</h3>
+            <p>A side portion of our famous Bukhari rice. Perfect to share or pair with any grilled dish.</p>
+            <div class="card-footer"><div class="price">12 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d3">
+          <div class="menu-card-img">
+            <img src="place_your_madfoon_image_url_here" alt="Madfoon" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire"></i></div>
+            <span class="card-badge badge-new">🆕 New</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Madfoon Rice</h3>
+            <p>Buried and slow-cooked underground-style lamb with aromatic spiced rice — a true Hijazi tradition.</p>
+            <div class="card-footer"><div class="price">58 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GRILLS -->
+    <div class="menu-section reveal" id="sec-grills">
+      <div class="menu-section-header">
+        <div class="section-icon"><i class="fas fa-fire"></i></div>
+        <div><h2>Shawaya & Grills</h2><p>Premium meats grilled over real charcoal — the heart of our menu</p></div>
+        <div class="section-line"></div>
+      </div>
+      <div class="menu-grid">
+
+        <div class="menu-card reveal d1">
+          <div class="menu-card-img">
+            <img src="place_your_mixed_grill_image_url_here" alt="Mixed Grill" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire"></i></div>
+            <span class="card-badge badge-hot">🔥 Must Try</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Shawaya Mixed Grill</h3>
+            <p>A generous platter of lamb chops, kofta, chicken skewers & liver. Served with garlic sauce & salad.</p>
+            <div class="card-footer"><div class="price">55 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d2">
+          <div class="menu-card-img">
+            <img src="place_your_lamb_chops_image_url_here" alt="Lamb Chops" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-drumstick-bite"></i></div>
+            <span class="card-badge badge-popular">⭐ Popular</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Grilled Lamb Chops</h3>
+            <p>Succulent lamb chops marinated in Arabic spices and charcoal grilled. Served with seasoned rice.</p>
+            <div class="card-footer"><div class="price">65 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d3">
+          <div class="menu-card-img">
+            <img src="place_your_kofta_image_url_here" alt="Kofta Skewers" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire-flame-curved"></i></div>
+          </div>
+          <div class="menu-card-body">
+            <h3>Kofta Skewers (4 pcs)</h3>
+            <p>Hand-spiced ground lamb kofta on skewers, charcoal grilled. Served with tahini sauce & pita.</p>
+            <div class="card-footer"><div class="price">28 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d1">
+          <div class="menu-card-img">
+            <img src="place_your_liver_image_url_here" alt="Grilled Liver" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire"></i></div>
+          </div>
+          <div class="menu-card-body">
+            <h3>Grilled Lamb Liver</h3>
+            <p>Tender lamb liver seasoned with cumin, chilli, and garlic, quickly grilled over high heat.</p>
+            <div class="card-footer"><div class="price">22 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d2">
+          <div class="menu-card-img">
+            <img src="place_your_whole_lamb_image_url_here" alt="Whole Grilled Lamb" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-fire-flame-curved"></i></div>
+            <span class="card-badge badge-special">⚡ Pre-order</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Whole Grilled Lamb</h3>
+            <p>An entire lamb slow-roasted on a spit over charcoal. The ultimate family feast. Pre-order required.</p>
+            <div class="card-footer"><div class="price">450 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+        <div class="menu-card reveal d3">
+          <div class="menu-card-img">
+            <img src="place_your_lamb_shank_image_url_here" alt="Lamb Shank" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="img-placeholder" style="display:none"><i class="fas fa-bone"></i></div>
+            <span class="card-badge badge-popular">⭐ Popular</span>
+          </div>
+          <div class="menu-card-body">
+            <h3>Braised Lamb Shank</h3>
+            <p>Fall-off-the-bone lamb shank slow-braised in a rich spiced tomato sauce. Served with rice or bread.</p>
+            <div class="card-footer"><div class="price">48 <small>SAR</small></div><button class="add-btn"><i class="fas fa-plus"></i></button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SIDES & SAUCES -->
+    <div class="menu-section reveal" id="sec-sides">
+      <div class="menu-section-header">
+        <div class="section-icon"><i class="fas fa-pepper-hot"></i></div>
+        <div><h2>Arabic Sides & Sauces</h2><p>Complete your meal with our homemade sides and signature sauces</p></div>
+        <div class="section-line"></div>
+      </div>
+      <div class="sides-grid">
+
+        <div class="side-card reveal d1">
+          <div class="side-card-img">
+            <img src="place_your_garlic_sauce_image_url_here" alt="Garlic Sauce" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-mortar-pestle\'></i>'" />
+          </div>
+          <h4>Garlic Sauce</h4><p>Creamy whipped toum</p><div class="side-price">5 SAR</div>
+        </div>
+
+        <div class="side-card reveal d2">
+          <div class="side-card-img">
+            <img src="place_your_hummus_image_url_here" alt="Hummus" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-pepper-hot\'></i>'" />
+          </div>
+          <h4>Hummus</h4><p>With olive oil & paprika</p><div class="side-price">8 SAR</div>
+        </div>
+
+        <div class="side-card reveal d3">
+          <div class="side-card-img">
+            <img src="place_your_fattoush_image_url_here" alt="Fattoush Salad" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-leaf\'></i>'" />
+          </div>
+          <h4>Fattoush Salad</h4><p>Fresh herbs & crispy bread</p><div class="side-price">10 SAR</div>
+        </div>
+
+        <div class="side-card reveal d4">
+          <div class="side-card-img">
+            <img src="place_your_tomato_sauce_image_url_here" alt="Tomato Sauce" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-droplet\'></i>'" />
+          </div>
+          <h4>Spicy Tomato Sauce</h4><p>House special daga</p><div class="side-price">5 SAR</div>
+        </div>
+
+        <div class="side-card reveal d1">
+          <div class="side-card-img">
+            <img src="place_your_bread_image_url_here" alt="Arabic Bread" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-bread-slice\'></i>'" />
+          </div>
+          <h4>Arabic Bread (3 pcs)</h4><p>Freshly baked pita</p><div class="side-price">4 SAR</div>
+        </div>
+
+        <div class="side-card reveal d2">
+          <div class="side-card-img">
+            <img src="place_your_pickles_image_url_here" alt="Pickles" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-seedling\'></i>'" />
+          </div>
+          <h4>Mixed Pickles</h4><p>Tangy Arabic torshi</p><div class="side-price">6 SAR</div>
+        </div>
+
+        <div class="side-card reveal d3">
+          <div class="side-card-img">
+            <img src="place_your_tabbouleh_image_url_here" alt="Tabbouleh" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-leaf\'></i>'" />
+          </div>
+          <h4>Tabbouleh</h4><p>Parsley, tomato & lemon</p><div class="side-price">9 SAR</div>
+        </div>
+
+        <div class="side-card reveal d4">
+          <div class="side-card-img">
+            <img src="place_your_tahini_image_url_here" alt="Tahini" onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-mortar-pestle\'></i>'" />
+          </div>
+          <h4>Tahini Sauce</h4><p>Sesame paste with lemon</p><div class="side-price">5 SAR</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-section reveal" id="sec-drinks">
+      <div class="menu-section-header">
+        <div class="section-icon"><i class="fas fa-glass-water"></i></div>
+        <div><h2>Drinks & Beverages</h2><p>Refresh yourself with our selection of Arabic and Saudi favourites</p></div>
+        <div class="section-line"></div>
+      </div>
+      <div class="drinks-grid">
+
+        <div class="drink-item reveal d1">
+          <div class="drink-icon"><i class="fas fa-mug-hot"></i></div>
+          <div class="drink-info"><h4>Arabic Qahwa (Coffee)</h4><p>Cardamom spiced Saudi coffee with dates</p></div>
+          <div class="drink-price">8 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d2">
+          <div class="drink-icon"><i class="fas fa-leaf"></i></div>
+          <div class="drink-info"><h4>Mint Lemonade</h4><p>Fresh-squeezed lemon with garden mint</p></div>
+          <div class="drink-price">12 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d3">
+          <div class="drink-icon"><i class="fas fa-glass-water-droplet"></i></div>
+          <div class="drink-info"><h4>Ayran (Yoghurt Drink)</h4><p>Chilled salted yoghurt, a classic pairing</p></div>
+          <div class="drink-price">8 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d4">
+          <div class="drink-icon"><i class="fas fa-mug-hot"></i></div>
+          <div class="drink-info"><h4>Karak Chai</h4><p>Spiced milk tea brewed the Gulf way</p></div>
+          <div class="drink-price">7 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d1">
+          <div class="drink-icon"><i class="fas fa-blender"></i></div>
+          <div class="drink-info"><h4>Mango Juice (Fresh)</h4><p>100% freshly blended Alfonso mango</p></div>
+          <div class="drink-price">14 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d2">
+          <div class="drink-icon"><i class="fas fa-bottle-water"></i></div>
+          <div class="drink-info"><h4>Water (Still / Sparkling)</h4><p>Chilled bottled water</p></div>
+          <div class="drink-price">3 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d3">
+          <div class="drink-icon"><i class="fas fa-glass-water"></i></div>
+          <div class="drink-info"><h4>Soft Drinks (Pepsi / 7UP / Mirinda)</h4><p>Chilled canned sodas</p></div>
+          <div class="drink-price">5 SAR</div>
+        </div>
+
+        <div class="drink-item reveal d4">
+          <div class="drink-icon"><i class="fas fa-blender"></i></div>
+          <div class="drink-info"><h4>Seasonal Fruit Juice</h4><p>Ask staff for today's selection</p></div>
+          <div class="drink-price">12 SAR</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MENU CTA -->
+<div class="menu-cta">
+  <div class="container">
+    <span class="tag" style="color:var(--gold-light)">Large Orders?</span>
+    <h2 class="reveal">Group & Family Orders Welcome</h2>
+    <p class="reveal d1">Planning a family gathering or corporate event? Call us for catering packages and special trays.</p>
+    <div class="menu-cta-btns reveal d2">
+      <a href="tel:+966551234567" class="btn btn-gold"><i class="fas fa-phone"></i> +966 55 123 4567</a>
+      <a href="contact.html" class="btn" style="background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.3)"><i class="fas fa-envelope"></i> Send Inquiry</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Shabab<span>Awal</span></a>
+        <p>Authentic Saudi flavours in the heart of the Eastern Province. Serving families in Khobar & Dammam since 2014.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-snapchat"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+          <li><a href="menu.html"><i class="fas fa-chevron-right"></i>Menu</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i>About Us</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Menu Highlights</h4>
+        <ul class="footer-links">
+          <li><a href="#sec-chicken"><i class="fas fa-chevron-right"></i>Al Faham Chicken</a></li>
+          <li><a href="#sec-rice"><i class="fas fa-chevron-right"></i>Bukhari Rice</a></li>
+          <li><a href="#sec-grills"><i class="fas fa-chevron-right"></i>Shawaya Grills</a></li>
+          <li><a href="#sec-sides"><i class="fas fa-chevron-right"></i>Arabic Sides</a></li>
+          <li><a href="#sec-drinks"><i class="fas fa-chevron-right"></i>Drinks</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fas fa-phone"></i>+966 55 123 4567</li>
+          <li><i class="fas fa-envelope"></i>info@shababawal.com</li>
+          <li><i class="fas fa-map-marker-alt"></i>Al Khobar, Eastern Province</li>
+          <li><i class="fas fa-map-marker-alt"></i>Dammam, Eastern Province</li>
+          <li><i class="fas fa-file-alt"></i>CR: 1234567890</li>
+          <li><i class="fas fa-receipt"></i>VAT: 300123456700003</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ShababAwal. All rights reserved.</p>
+      <span>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Saudi Arabia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAVBAR
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); mobileMenu.classList.toggle('open'); });
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { hamburger.classList.remove('active'); mobileMenu.classList.remove('open'); }));
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// FILTER TABS
+const filterBtns = document.querySelectorAll('.filter-btn');
+const sections = { chicken:'sec-chicken', rice:'sec-rice', grills:'sec-grills', sides:'sec-sides', drinks:'sec-drinks' };
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.getAttribute('data-section');
+    if(target === 'all') {
+      Object.values(sections).forEach(id => { const el = document.getElementById(id); if(el) el.style.display = ''; });
+    } else {
+      Object.entries(sections).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if(el) el.style.display = (key === target) ? '' : 'none';
+      });
+      const targetEl = document.getElementById(sections[target]);
+      if(targetEl) { const top = targetEl.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top, behavior:'smooth' }); }
+    }
+  });
+});
+</script>
+</body>
+</html>
